@@ -82,7 +82,8 @@ function interpreter.appl(state, appl)
     if args and args ~= "" and args ~= "{}" then
       check_selector(selector_name, selector)
       args = loadstring("local env = (...); return " .. args)(env)
-      for e, literal in coroutine.wrap(selector), args, true do
+      for e_, literal in coroutine.wrap(selector), args, true do
+        local e = e_
         if literal then
           insert(out, tostring(e))
         else
@@ -96,7 +97,8 @@ function interpreter.appl(state, appl)
       end
     else
       if type(selector) == 'table' then
-        for _, e in ipairs(selector) do
+        for _, e_ in ipairs(selector) do
+          local e = e_
           if type(e) ~= "table" then
             e = prepare_env({ it = tostring(e) }, env)
           else
@@ -106,7 +108,8 @@ function interpreter.appl(state, appl)
         end
       else
         check_selector(selector_name, selector)
-        for e, literal in coroutine.wrap(selector), nil, true do
+        for e_, literal in coroutine.wrap(selector), nil, true do
+          local e = e_
           if literal then
             insert(out, tostring(e))
           else

@@ -64,7 +64,8 @@ local compiled_template = [[
               end
               $if_args[===[
                   check_selector(selector_name, selector)
-                  for e, literal in wrap(selector), $args, true do
+                  for e_, literal in wrap(selector), $args, true do
+                    local e = e_
                     if literal then
                       insert(out, tostring(e))
                     else
@@ -79,7 +80,8 @@ local compiled_template = [[
               ]===],
               [===[
                   if type(selector) == 'table' then
-                    for _, e in ipairs(selector) do
+                    for _, e_ in ipairs(selector) do
+                      local e = e_
                       if type(e) ~= "table" then
                         e = prepare_env({ it = tostring(e) }, env)
                       else
@@ -89,7 +91,8 @@ local compiled_template = [[
                     end
                   else
                     check_selector(selector_name, selector)
-                    for e, literal in wrap(selector), nil, true do
+                    for e_, literal in wrap(selector), nil, true do
+                      local e = e_
                       if literal then
                         insert(out, tostring(e))
                       else
